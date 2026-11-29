@@ -1,25 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { Component } from "react";
+import "./App.css";
+import Header from "./components/Header";
+import Song from "./components/Song";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+  componentDidMount() {
+    console.log("La Biblioteca Musical se ha cargado correctamente.");
+  }
+
+  render() {
+    return (
+      <div className="app">
+        <Header />
+
+        <main>
+          <section className="song-list">
+            <Song
+              title="Luz de Medianoche"
+              artist="Aurora Norte"
+              album="Horizontes"
+              duration="3:42"
+            />
+
+            <Song
+              title="Ciudad de Cristal"
+              artist="Neón Azul"
+              album="Noches Eléctricas"
+              duration="4:15"
+            />
+
+            <Song
+              title="Último Viaje"
+              artist="Ruta Solar"
+              album="Kilómetros"
+              duration="3:58"
+            />
+          </section>
+        </main>
+      </div>
+    );
+  }
 }
 
 export default App;
