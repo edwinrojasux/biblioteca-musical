@@ -1,0 +1,20 @@
+.search-results {
+  margin-bottom: 40px;
+}
+
+.search-results h2 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.search-results-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .search-results-list {
+    grid-template-columns: 1fr;
+  }
+}

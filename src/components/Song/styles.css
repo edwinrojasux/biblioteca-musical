@@ -1,0 +1,36 @@
+.song {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.song h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 1.35rem;
+}
+
+.song p {
+  margin: 8px 0;
+  color: #555555;
+}
+
+.song strong {
+  color: #202124;
+}
+
+.song button {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #17171c;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.song button:hover {
+  background: #34343c;
+}

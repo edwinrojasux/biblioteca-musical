@@ -1,0 +1,30 @@
+.library {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #dddddd;
+}
+
+.library h2 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.library-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.empty-library {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  color: #666666;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 900px) {
+  .library-list {
+    grid-template-columns: 1fr;
+  }
+}

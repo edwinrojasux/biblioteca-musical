@@ -1,0 +1,17 @@
+.header {
+  background: #17171c;
+  color: #ffffff;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: 2.5rem;
+}
+
+.header p {
+  margin: 0;
+  color: #c8c8cc;
+  font-size: 1rem;
+}
