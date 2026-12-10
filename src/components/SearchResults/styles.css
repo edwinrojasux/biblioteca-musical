@@ -18,3 +18,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+.search-result-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-link {
+  display: inline-block;
+  margin-top: 12px;
+  text-align: center;
+  padding: 10px 16px;
+  border: 1px solid #17171c;
+  border-radius: 8px;
+  color: #17171c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.detail-link:hover {
+  background: #17171c;
+  color: #ffffff;
+}
