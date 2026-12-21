@@ -1,12 +1,18 @@
 import React from "react";
-import "./styles.css";
+import {
+  HeaderContainer,
+  Title,
+  Subtitle
+} from "./styles";
 
 function Header() {
   return (
-    <header className="header">
-      <h1>Biblioteca Musical</h1>
-      <p>Explora y descubre tus canciones favoritas</p>
-    </header>
+    <HeaderContainer>
+      <Title>Biblioteca Musical</Title>
+      <Subtitle>
+        Explora y descubre tus canciones favoritas
+      </Subtitle>
+    </HeaderContainer>
   );
 }
 

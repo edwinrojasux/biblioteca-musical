@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./App.css";
+import { Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header/Header";
 import SearchBar from "./components/SearchBar/SearchBar";
@@ -8,7 +8,14 @@ import Library from "./components/Library/Library";
 import SongDetail from "./components/SongDetail/SongDetail";
 
 import useFetch from "./hooks/useFetch";
-import { Routes, Route } from "react-router-dom";
+
+import {
+  AppContainer,
+  MainContent,
+  InfoMessage,
+  ErrorContainer,
+  RetryButton
+} from "./styles/AppStyles";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -28,7 +35,7 @@ function App() {
       title: album.strAlbum || "Sin título",
       artist: album.strArtist || searchTerm,
       album: album.strAlbum || "Sin información",
-      duration: album.intYearReleased || "N/D",
+      duration: album.intYearReleased || "N/D"
     })) || [];
 
   const handleSearch = (artist) => {
@@ -56,30 +63,34 @@ function App() {
   }, [library]);
 
   return (
-    <div className="app">
+    <AppContainer>
       <Header />
 
       <Routes>
         <Route
           path="/"
           element={
-            <main>
+            <MainContent>
               <SearchBar onSearch={handleSearch} />
 
               {!searchTerm && (
-                <p>Escribe el nombre de un artista para comenzar.</p>
+                <InfoMessage>
+                  Escribe el nombre de un artista para comenzar.
+                </InfoMessage>
               )}
 
-              {loading && <p>Cargando...</p>}
+              {loading && <InfoMessage>Cargando...</InfoMessage>}
 
               {error && (
-                <div>
+                <ErrorContainer>
                   <p>
                     Hubo un problema al cargar los datos. Intenta nuevamente.
                   </p>
 
-                  <button onClick={retry}>Reintentar</button>
-                </div>
+                  <RetryButton onClick={retry}>
+                    Reintentar
+                  </RetryButton>
+                </ErrorContainer>
               )}
 
               {!loading &&
@@ -97,11 +108,13 @@ function App() {
                 searchTerm &&
                 data &&
                 searchResults.length === 0 && (
-                  <p>No se encontraron resultados para {searchTerm}.</p>
+                  <InfoMessage>
+                    No se encontraron resultados para {searchTerm}.
+                  </InfoMessage>
                 )}
 
               <Library songs={library} />
-            </main>
+            </MainContent>
           }
         />
 
@@ -110,7 +123,7 @@ function App() {
           element={<SongDetail />}
         />
       </Routes>
-    </div>
+    </AppContainer>
   );
 }
 

@@ -1,18 +1,24 @@
 import React from "react";
 import Song from "../Song/Song";
-import "./styles.css";
+
+import {
+  LibrarySection,
+  LibraryTitle,
+  LibraryGrid,
+  EmptyLibrary
+} from "./styles";
 
 function Library({ songs }) {
   return (
-    <section className="library">
-      <h2>Mi biblioteca</h2>
+    <LibrarySection>
+      <LibraryTitle>Mi biblioteca</LibraryTitle>
 
       {songs.length === 0 ? (
-        <p className="empty-library">
+        <EmptyLibrary>
           Aún no has agregado canciones a tu biblioteca.
-        </p>
+        </EmptyLibrary>
       ) : (
-        <div className="library-list">
+        <LibraryGrid>
           {songs.map((song) => (
             <Song
               key={song.id}
@@ -22,9 +28,9 @@ function Library({ songs }) {
               duration={song.duration}
             />
           ))}
-        </div>
+        </LibraryGrid>
       )}
-    </section>
+    </LibrarySection>
   );
 }
 

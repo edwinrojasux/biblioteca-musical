@@ -1,20 +1,34 @@
 import React from "react";
-import "./styles.css";
+import {
+  SongCard,
+  SongTitle,
+  SongText,
+  AddButton
+} from "./styles";
 
 function Song({ title, artist, album, duration, onAdd }) {
   return (
-    <div className="song">
-      <h2>{title}</h2>
-      <p><strong>Artista:</strong> {artist}</p>
-      <p><strong>Álbum:</strong> {album}</p>
-      <p><strong>Año:</strong> {duration}</p>
+    <SongCard $isSearchResult={Boolean(onAdd)}>
+      <SongTitle>{title}</SongTitle>
+
+      <SongText>
+        <strong>Artista:</strong> {artist}
+      </SongText>
+
+      <SongText>
+        <strong>Álbum:</strong> {album}
+      </SongText>
+
+      <SongText>
+        <strong>Año:</strong> {duration}
+      </SongText>
 
       {onAdd && (
-        <button onClick={onAdd}>
+        <AddButton onClick={onAdd}>
           Agregar a mi biblioteca
-        </button>
+        </AddButton>
       )}
-    </div>
+    </SongCard>
   );
 }
 

@@ -1,5 +1,9 @@
 import React, { useState } from "react";
-import "./styles.css";
+import {
+  SearchForm,
+  SearchInput,
+  SearchButton
+} from "./styles";
 
 function SearchBar({ onSearch }) {
   const [artist, setArtist] = useState("");
@@ -17,18 +21,18 @@ function SearchBar({ onSearch }) {
   };
 
   return (
-    <form className="search-bar" onSubmit={handleSubmit}>
-      <input
+    <SearchForm onSubmit={handleSubmit}>
+      <SearchInput
         type="text"
         placeholder="Busca un artista, por ejemplo Coldplay"
         value={artist}
         onChange={(event) => setArtist(event.target.value)}
       />
 
-      <button type="submit">
+      <SearchButton type="submit">
         Buscar
-      </button>
-    </form>
+      </SearchButton>
+    </SearchForm>
   );
 }
 

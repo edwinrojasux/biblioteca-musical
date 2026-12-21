@@ -1,34 +1,49 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import useFetch from "../../hooks/useFetch";
-import "./styles.css";
+
+import {
+  DetailMain,
+  BackLink,
+  DetailCard,
+  AlbumImage,
+  DetailTitle,
+  DetailText,
+  Description,
+  RetryButton
+} from "./styles";
 
 function SongDetail() {
   const { id } = useParams();
 
-  const detailUrl = `https://www.theaudiodb.com/api/v1/json/123/album.php?m=${id}`;
+  const detailUrl =
+    `https://www.theaudiodb.com/api/v1/json/123/album.php?m=${id}`;
 
   const { data, loading, error, retry } = useFetch(detailUrl);
 
   if (loading) {
     return (
-      <main className="song-detail">
+      <DetailMain>
         <p>Cargando...</p>
-      </main>
+      </DetailMain>
     );
   }
 
   if (error) {
     return (
-      <main className="song-detail">
-        <p>Hubo un problema al cargar los datos. Intenta nuevamente.</p>
+      <DetailMain>
+        <p>
+          Hubo un problema al cargar los datos. Intenta nuevamente.
+        </p>
 
-        <button onClick={retry}>
+        <RetryButton onClick={retry}>
           Reintentar
-        </button>
+        </RetryButton>
 
-        <Link to="/">Volver al inicio</Link>
-      </main>
+        <BackLink to="/">
+          Volver al inicio
+        </BackLink>
+      </DetailMain>
     );
   }
 
@@ -36,50 +51,56 @@ function SongDetail() {
 
   if (!album) {
     return (
-      <main className="song-detail">
+      <DetailMain>
         <p>No se encontró información del álbum.</p>
-        <Link to="/">Volver al inicio</Link>
-      </main>
+
+        <BackLink to="/">
+          Volver al inicio
+        </BackLink>
+      </DetailMain>
     );
   }
 
   return (
-    <main className="song-detail">
-      <Link to="/" className="back-link">
+    <DetailMain>
+      <BackLink to="/">
         ← Volver a resultados
-      </Link>
+      </BackLink>
 
-      <div className="song-detail-card">
+      <DetailCard>
         {album.strAlbumThumb && (
-          <img
+          <AlbumImage
             src={album.strAlbumThumb}
             alt={album.strAlbum}
           />
         )}
 
         <div>
-          <h1>{album.strAlbum}</h1>
+          <DetailTitle>
+            {album.strAlbum}
+          </DetailTitle>
 
-          <p>
+          <DetailText>
             <strong>Artista:</strong> {album.strArtist}
-          </p>
+          </DetailText>
 
-          <p>
+          <DetailText>
             <strong>Álbum:</strong> {album.strAlbum}
-          </p>
+          </DetailText>
 
-          <p>
-            <strong>Año:</strong> {album.intYearReleased || "N/D"}
-          </p>
+          <DetailText>
+            <strong>Año:</strong>{" "}
+            {album.intYearReleased || "N/D"}
+          </DetailText>
 
           {album.strDescriptionEN && (
-            <p className="description">
+            <Description>
               {album.strDescriptionEN}
-            </p>
+            </Description>
           )}
         </div>
-      </div>
-    </main>
+      </DetailCard>
+    </DetailMain>
   );
 }
 

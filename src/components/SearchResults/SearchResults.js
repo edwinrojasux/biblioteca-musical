@@ -1,16 +1,22 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import Song from "../Song/Song";
-import "./styles.css";
+
+import {
+  ResultsSection,
+  ResultsTitle,
+  ResultsGrid,
+  ResultItem,
+  DetailLink
+} from "./styles";
 
 function SearchResults({ songs, onAdd }) {
   return (
-    <section className="search-results">
-      <h2>Resultados de búsqueda</h2>
+    <ResultsSection>
+      <ResultsTitle>Resultados de búsqueda</ResultsTitle>
 
-      <div className="search-results-list">
+      <ResultsGrid>
         {songs.map((song) => (
-          <div key={song.id} className="search-result-item">
+          <ResultItem key={song.id}>
             <Song
               title={song.title}
               artist={song.artist}
@@ -19,16 +25,13 @@ function SearchResults({ songs, onAdd }) {
               onAdd={() => onAdd(song)}
             />
 
-            <Link
-              to={`/song/${song.id}`}
-              className="detail-link"
-            >
+            <DetailLink to={`/song/${song.id}`}>
               Ver detalles
-            </Link>
-          </div>
+            </DetailLink>
+          </ResultItem>
         ))}
-      </div>
-    </section>
+      </ResultsGrid>
+    </ResultsSection>
   );
 }
 
