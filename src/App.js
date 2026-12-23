@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import Header from "./components/Header/Header";
 import SearchBar from "./components/SearchBar/SearchBar";
@@ -19,7 +20,7 @@ import {
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [library, setLibrary] = useState([]);
+  const libraryCount = useSelector((state) => state.library.length);
 
   const searchUrl = searchTerm
     ? `https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=${encodeURIComponent(
@@ -42,25 +43,11 @@ function App() {
     setSearchTerm(artist);
   };
 
-  const addToLibrary = (song) => {
-    setLibrary((prevLibrary) => {
-      const songExists = prevLibrary.some(
-        (librarySong) => librarySong.id === song.id
-      );
-
-      if (songExists) {
-        return prevLibrary;
-      }
-
-      return [...prevLibrary, song];
-    });
-  };
-
   useEffect(() => {
     console.log(
-      `La biblioteca se actualizó. Canciones guardadas: ${library.length}`
+      `La biblioteca se actualizó. Canciones guardadas: ${libraryCount}`
     );
-  }, [library]);
+  }, [libraryCount]);
 
   return (
     <AppContainer>
@@ -97,10 +84,7 @@ function App() {
                 !error &&
                 searchTerm &&
                 searchResults.length > 0 && (
-                  <SearchResults
-                    songs={searchResults}
-                    onAdd={addToLibrary}
-                  />
+                  <SearchResults songs={searchResults} />
                 )}
 
               {!loading &&
@@ -113,7 +97,7 @@ function App() {
                   </InfoMessage>
                 )}
 
-              <Library songs={library} />
+              <Library />
             </MainContent>
           }
         />

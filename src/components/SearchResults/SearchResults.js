@@ -1,4 +1,6 @@
 import React from "react";
+import { useDispatch } from "react-redux";
+import { addSong } from "../../redux/libraryActions";
 import Song from "../Song/Song";
 
 import {
@@ -9,7 +11,9 @@ import {
   DetailLink
 } from "./styles";
 
-function SearchResults({ songs, onAdd }) {
+function SearchResults({ songs }) {
+  const dispatch = useDispatch();
+
   return (
     <ResultsSection>
       <ResultsTitle>Resultados de búsqueda</ResultsTitle>
@@ -22,7 +26,7 @@ function SearchResults({ songs, onAdd }) {
               artist={song.artist}
               album={song.album}
               duration={song.duration}
-              onAdd={() => onAdd(song)}
+              onAdd={() => dispatch(addSong(song))}
             />
 
             <DetailLink to={`/song/${song.id}`}>

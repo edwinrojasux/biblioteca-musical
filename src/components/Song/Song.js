@@ -6,7 +6,7 @@ import {
   AddButton
 } from "./styles";
 
-function Song({ title, artist, album, duration, onAdd }) {
+function Song({ title, artist, album, duration, onAdd, onRemove }) {
   return (
     <SongCard $isSearchResult={Boolean(onAdd)}>
       <SongTitle>{title}</SongTitle>
@@ -26,6 +26,12 @@ function Song({ title, artist, album, duration, onAdd }) {
       {onAdd && (
         <AddButton onClick={onAdd}>
           Agregar a mi biblioteca
+        </AddButton>
+      )}
+
+      {onRemove && (
+        <AddButton onClick={onRemove}>
+          Eliminar
         </AddButton>
       )}
     </SongCard>
