@@ -14,12 +14,22 @@ export const InfoMessage = styled.p`
   color: ${({ theme }) => theme.colors.mutedText};
 `;
 
+export const LoadingMessage = styled(InfoMessage)`
+  background: ${({ theme }) => theme.colors.surface};
+  color: ${({ theme }) => theme.colors.primary};
+  padding: ${({ theme }) => theme.spacing.medium};
+  border-radius: ${({ theme }) => theme.radius.small};
+  border-left: 4px solid ${({ theme }) => theme.colors.primary};
+  font-weight: 600;
+`;
+
 export const ErrorContainer = styled.div`
   background: ${({ theme }) => theme.colors.surface};
   padding: 20px;
   border-radius: ${({ theme }) => theme.radius.medium};
   box-shadow: ${({ theme }) => theme.shadow.card};
   margin-bottom: 24px;
+  border-left: 4px solid #b42318;
 `;
 
 export const RetryButton = styled.button`

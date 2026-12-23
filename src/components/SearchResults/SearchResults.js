@@ -1,6 +1,6 @@
 import React from "react";
-import { useDispatch } from "react-redux";
-import { addSong } from "../../redux/libraryActions";
+import { useDispatch, useSelector } from "react-redux";
+import { addSong } from "../../redux/slices/librarySlice";
 import Song from "../Song/Song";
 
 import {
@@ -11,8 +11,9 @@ import {
   DetailLink
 } from "./styles";
 
-function SearchResults({ songs }) {
+function SearchResults() {
   const dispatch = useDispatch();
+  const songs = useSelector((state) => state.search.results);
 
   return (
     <ResultsSection>

@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import Header from "./components/Header/Header";
 import SearchBar from "./components/SearchBar/SearchBar";
@@ -8,7 +8,7 @@ import SearchResults from "./components/SearchResults/SearchResults";
 import Library from "./components/Library/Library";
 import SongDetail from "./components/SongDetail/SongDetail";
 
-import useFetch from "./hooks/useFetch";
+import { fetchSongs } from "./redux/slices/searchSlice";
 
 import {
   AppContainer,
@@ -19,29 +19,15 @@ import {
 } from "./styles/AppStyles";
 
 function App() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const libraryCount = useSelector((state) => state.library.length);
+  const dispatch = useDispatch();
 
-  const searchUrl = searchTerm
-    ? `https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=${encodeURIComponent(
-        searchTerm
-      )}`
-    : null;
+  const { results, searchTerm, loading, error } = useSelector(
+    (state) => state.search
+  );
 
-  const { data, loading, error, retry } = useFetch(searchUrl);
-
-  const searchResults =
-    data?.album?.map((album) => ({
-      id: album.idAlbum,
-      title: album.strAlbum || "Sin título",
-      artist: album.strArtist || searchTerm,
-      album: album.strAlbum || "Sin información",
-      duration: album.intYearReleased || "N/D"
-    })) || [];
-
-  const handleSearch = (artist) => {
-    setSearchTerm(artist);
-  };
+  const libraryCount = useSelector(
+    (state) => state.library.length
+  );
 
   useEffect(() => {
     console.log(
@@ -58,7 +44,7 @@ function App() {
           path="/"
           element={
             <MainContent>
-              <SearchBar onSearch={handleSearch} />
+              <SearchBar />
 
               {!searchTerm && (
                 <InfoMessage>
@@ -66,32 +52,28 @@ function App() {
                 </InfoMessage>
               )}
 
-              {loading && <InfoMessage>Cargando...</InfoMessage>}
-
               {error && (
                 <ErrorContainer>
                   <p>
                     Hubo un problema al cargar los datos. Intenta nuevamente.
                   </p>
 
-                  <RetryButton onClick={retry}>
+                  <RetryButton
+                    onClick={() => dispatch(fetchSongs(searchTerm))}
+                  >
                     Reintentar
                   </RetryButton>
                 </ErrorContainer>
               )}
 
-              {!loading &&
-                !error &&
-                searchTerm &&
-                searchResults.length > 0 && (
-                  <SearchResults songs={searchResults} />
-                )}
+              {!loading && !error && results.length > 0 && (
+                <SearchResults />
+              )}
 
               {!loading &&
                 !error &&
                 searchTerm &&
-                data &&
-                searchResults.length === 0 && (
+                results.length === 0 && (
                   <InfoMessage>
                     No se encontraron resultados para {searchTerm}.
                   </InfoMessage>
